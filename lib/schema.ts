@@ -1,7 +1,11 @@
 import { DICTIONARIES, Locale, SITE_URL } from './i18n';
 
+const CORE_DEPT_IDS = new Set(['dahiliye', 'kardiyoloji', 'dermatoloji']);
+
 export function buildClinicJsonLd(lang: Locale) {
   const dict = DICTIONARIES[lang];
+  const coreServices = dict.services.filter((s) => CORE_DEPT_IDS.has(s.id));
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -11,15 +15,15 @@ export function buildClinicJsonLd(lang: Locale) {
         name: dict.brand,
         description:
           lang === 'tr'
-            ? 'Konyaaltı, Antalya merkezli akıllı poliklinik: hedef odaklı randevu, etkileşimli dijital hasta dosyası, AI ön yönlendirme demosu ve Antalya sağlık turizmi (anlaşmalı otel + AYT VIP transfer koordinasyonu).'
-            : 'Konyaaltı, Antalya smart outpatient clinic featuring goal-driven booking, interactive digital patient record, AI pre-check demo, and Antalya international patient care with partner hotel and AYT VIP transfer coordination.',
+            ? 'Konyaaltı, Antalya merkezli akıllı poliklinik: İç Hastalıkları, Kardiyoloji ve Dermatoloji branşlarında şeffaf ücretli yüz yüze ve online muayene randevusu.'
+            : 'Konyaaltı, Antalya smart outpatient clinic offering transparent in-person and online appointments in Internal Medicine, Cardiology, and Dermatology.',
         url: `${SITE_URL}/${lang}`,
-        telephone: '+90-242-555-0190',
+        telephone: '+90-242-555-0140',
         image: `${SITE_URL}/images/hero-clinic.webp`,
-        currenciesAccepted: 'TRY, EUR, USD',
+        currenciesAccepted: 'TRY',
         paymentAccepted: 'Cash, Credit Card, Private Insurance',
-        priceRange: '1250-4500 TRY (Custom quotes for international care)',
-        availableLanguage: ['Turkish', 'English', 'German', 'Russian'],
+        priceRange: '1250-2400 TRY',
+        availableLanguage: ['Turkish', 'English'],
         hasMap: 'https://www.google.com/maps/search/?api=1&query=Konyaalti+Antalya+Turkey',
         address: {
           '@type': 'PostalAddress',
@@ -46,21 +50,19 @@ export function buildClinicJsonLd(lang: Locale) {
           'https://schema.org/PrimaryCare',
           'https://schema.org/Cardiovascular',
           'https://schema.org/Dermatology',
-          'https://schema.org/Pediatric',
-          'https://schema.org/Psychiatric',
-          'https://schema.org/PublicHealth',
         ],
-        availableService: dict.services.map((s) => ({
+        availableService: coreServices.map((s) => ({
           '@type': 'MedicalProcedure',
           name: s.name,
           description: s.summary,
         })),
       },
-      ...dict.physicians.map((doc) => ({
+      ...dict.physicians.slice(0, 3).map((doc) => ({
         '@type': 'Physician',
         '@id': `${SITE_URL}/#${doc.id}`,
         name: doc.roleTitle,
         medicalSpecialty: doc.specialtySchema,
+        availableLanguage: ['Turkish', 'English'],
         availableService: {
           '@type': 'MedicalProcedure',
           name: doc.specialty,

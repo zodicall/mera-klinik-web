@@ -1,10 +1,11 @@
-# Mera Clinic — Services & Transparent Fees (EN)
+# Mera Clinic — Departments & Transparent Fees
 
-> Outpatient specialties, consultation durations, and upfront fees at Mera Clinic in Konyaalti, Antalya.
+Our outpatient clinic in Konyaaltı, Antalya offers in-person and online (20 min) consultations across 3 core specialties.
 
-- **Internal Medicine**: 25 min | In-person 1,800 TRY | Online 1,250 TRY
-- **Cardiology**: 30 min | In-person 2,400 TRY | Online 1,600 TRY
-- **Dermatology**: 25 min | In-person 2,100 TRY | Online 1,400 TRY
-- **Pediatrics**: 30 min | In-person 1,950 TRY | Online 1,300 TRY
-- **Psychiatry & Sleep Health**: 40 min | In-person 2,600 TRY | Online 2,200 TRY
-- **Smart Check-Up & Lab**: 60 min | In-person 4,500 TRY
+| Department | Duration | In-Person Fee | Online (20 min) | Next Slot | Physician |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Internal Medicine | 30 min | 1,850 ₺ | 1,250 ₺ | Today 14:30 | Dr. Selin Kaya, MD (TR · EN) |
+| Cardiology | 40 min | 2,400 ₺ | 1,650 ₺ | Today 16:00 | Dr. Kerem Aydın, MD (TR · EN) |
+| Dermatology | 25 min | 2,100 ₺ | 1,450 ₺ | Tomorrow 10:00 | Dr. Deniz Arslan, MD (TR · EN) |
+
+*Student project — physician profiles, fees, and schedules are illustrative.*

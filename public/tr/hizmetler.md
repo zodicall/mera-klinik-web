@@ -1,10 +1,11 @@
-# Mera Klinik — Hizmetler ve Ücretler (TR)
+# Mera Klinik — Bölümler ve Şeffaf Ücretler
 
-> Antalya Konyaaltı merkezli Mera Klinik poliklinik branşları, süreleri ve şeffaf muayene ücretleri.
+Konyaaltı, Antalya merkezli polikliniğimizde 3 temel branşta yüz yüze ve online (20 dk) muayene sunulur.
 
-- **İç Hastalıkları (Dahiliye)**: 25 dk | Yüz yüze 1.800 TL | Online 1.250 TL
-- **Kardiyoloji**: 30 dk | Yüz yüze 2.400 TL | Online 1.600 TL
-- **Dermatoloji**: 25 dk | Yüz yüze 2.100 TL | Online 1.400 TL
-- **Çocuk Sağlığı (Pediatri)**: 30 dk | Yüz yüze 1.950 TL | Online 1.300 TL
-- **Psikiyatri ve Uyku Sağlığı**: 40 dk | Yüz yüze 2.600 TL | Online 2.200 TL
-- **Akıllı Check-Up ve Laboratuvar**: 60 dk | Yüz yüze 4.500 TL
+| Bölüm | Süre | Yüz Yüze Ücret | Online (20 dk) | En Yakın Saat | Hekim |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| İç Hastalıkları | 30 dk | 1.850 ₺ | 1.250 ₺ | Bugün 14:30 | Uzm. Dr. Selin Kaya (TR · EN) |
+| Kardiyoloji | 40 dk | 2.400 ₺ | 1.650 ₺ | Bugün 16:00 | Uzm. Dr. Kerem Aydın (TR · EN) |
+| Dermatoloji | 25 dk | 2.100 ₺ | 1.450 ₺ | Yarın 10:00 | Uzm. Dr. Deniz Arslan (TR · EN) |
+
+*Öğrenci projesi — kişi, ücret ve takvim verileri temsilidir.*
