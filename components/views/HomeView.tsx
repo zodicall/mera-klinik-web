@@ -1,11 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ExternalLink, MapPin } from 'lucide-react';
+import { ArrowRight, ExternalLink, Globe, MapPin } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { HeroInteractive } from '@/components/HeroInteractive';
 import { ClinicPicture } from '@/components/ClinicPicture';
 import { FaqSection } from '@/components/FaqSection';
+import { AskAiCard } from '@/components/AskAiCard';
+import { BookTriggerButton } from '@/components/BookTriggerButton';
 import { LangSync } from '@/components/LangSync';
 import { JsonLd } from '@/components/JsonLd';
 import { DICTIONARIES, Locale, ROUTE_MAP } from '@/lib/i18n';
@@ -100,6 +102,9 @@ export function HomeView({ lang }: { lang: Locale }) {
           </div>
         </section>
 
+        {/* Yapay Zekaya Sor — Kompakt Akıllı Ön Yönlendirme */}
+        <AskAiCard lang={lang} />
+
         {/* Hekimler — 3 Distinct Named Physicians with Matched-Lighting Portraits */}
         <section
           id="hekimler"
@@ -159,6 +164,42 @@ export function HomeView({ lang }: { lang: Locale }) {
                   </div>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Antalya Uluslararası Hasta Desteği — Kompakt 1 Satırlık Şerit */}
+        <section
+          id="antalya"
+          aria-labelledby="antalya-heading"
+          className="border-t border-border bg-ground py-12 md:py-14"
+        >
+          <div className="mx-auto max-w-grid px-5 md:px-8 lg:px-10">
+            <div className="flex flex-col justify-between gap-6 rounded-[14px] border border-primary/25 bg-surface p-6 md:flex-row md:items-center md:p-8">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-1.5 rounded-md bg-primary-tint px-2.5 py-1 text-xs font-semibold text-primary">
+                  <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{isTr ? 'Antalya · Uluslararası Hasta' : 'Antalya · International Patients'}</span>
+                </div>
+                <h2 id="antalya-heading" className="mt-3 font-serif text-2xl font-normal text-ink md:text-3xl">
+                  {isTr
+                    ? 'Yurt dışından Antalya’ya planlı muayene desteği'
+                    : 'Planned outpatient care for international visitors in Antalya'}
+                </h2>
+                <p className="mt-2 text-base text-muted">
+                  {isTr
+                    ? 'İngilizce konuşan uzman hekimler, gelmeden önce online ön görüşme ve tek noktadan şeffaf randevu planlaması.'
+                    : 'English-speaking specialists, pre-arrival online consultations, and transparent single-point scheduling in Konyaaltı.'}
+                </p>
+              </div>
+              <div className="shrink-0">
+                <BookTriggerButton
+                  label={isTr ? 'Ücretsiz ön görüşme iste' : 'Request free pre-consultation'}
+                  seed={{ mode: 'online', deptId: 'dahiliye' }}
+                  variant="secondary"
+                  className="w-full md:w-auto"
+                />
+              </div>
             </div>
           </div>
         </section>
