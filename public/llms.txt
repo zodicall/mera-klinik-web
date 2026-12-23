@@ -1,0 +1,20 @@
+# Mera Klinik — Antalya Akıllı Poliklinik (TR / EN)
+
+> Akdeniz Üniversitesi Teknik Bilimler MYO · Grafik Animasyon 1 + Web Tasarımının Temelleri Final Projesi.
+> Mobil öncelikli (Mobile First), iki dilli (TR/EN) akıllı klinik arayüzü ve randevu akışı.
+
+## Temel Bilgiler
+- **Konum:** Konyaaltı, Antalya, Türkiye
+- **Çalışma Saatleri:** Pzt – Cmt · 08:30 – 20:00
+- **Diller:** Türkçe (`/tr`) ve İngilizce (`/en`)
+- **Tek Akıllı Özellik:** 3 adımlı yüz yüze / online randevu akışı (Saat > Bilgiler > Onay)
+
+## Sayfalar
+- Ana Sayfa: `/tr`, `/en`
+- Bölümler: `/tr/hizmetler`, `/en/services`
+- Bölüm Detayları: `/tr/bolumler/dahiliye`, `/tr/bolumler/kardiyoloji`, `/tr/bolumler/dermatoloji` (ve `/en/departments/*`)
+- Hekimler: `/tr/hekimler`, `/en/doctors`
+- İletişim Formu: `/tr/iletisim`, `/en/contact`
+
+## Not
+Bu çalışma bir öğrenci projesidir; hekim isimleri, saatler ve ücretler temsilidir. Acil durumlarda 112'yi arayın.
