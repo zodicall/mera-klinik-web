@@ -133,7 +133,7 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-ink/45 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="drawer-title"
