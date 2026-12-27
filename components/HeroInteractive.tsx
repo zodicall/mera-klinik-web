@@ -113,11 +113,11 @@ export function HeroInteractive({ dict }: { dict: Dictionary }) {
       className="bg-surface pb-10 pt-5 md:pb-16 md:pt-10"
     >
       <div className="mx-auto max-w-grid px-5 md:px-8 lg:px-10">
-        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-12 md:gap-8">
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-12">
           {/* Left 6 cols: Status + Headline + Quick-Book Dock */}
           <div className="md:col-span-7 lg:col-span-6">
             <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted">
-              <span className="inline-flex items-center gap-1.5 font-medium text-primary">
+              <span className="inline-flex items-center gap-1.5 font-medium text-accent">
                 <MapPin className="h-4 w-4" aria-hidden="true" />
                 Konyaaltı, Antalya
               </span>
@@ -130,7 +130,7 @@ export function HeroInteractive({ dict }: { dict: Dictionary }) {
 
             <h1
               id="hero-heading"
-              className="mt-3 font-serif text-[2rem] font-normal leading-[1.12] text-ink sm:text-[2.5rem] lg:text-[3rem]"
+              className="type-h1 mt-3 text-ink"
             >
               {isTr
                 ? 'Beklemeden doğru hekime, şeffaf ücretle ulaşın.'
@@ -160,7 +160,7 @@ export function HeroInteractive({ dict }: { dict: Dictionary }) {
                         onClick={() => setMode(m)}
                         className={`pressable min-h-[44px] rounded-full border px-3 text-sm font-semibold ${
                           mode === m
-                            ? 'border-primary bg-primary-tint text-primary'
+                            ? 'border-primary bg-primary-tint text-accent'
                             : 'border-border bg-surface text-ink hover:border-primary'
                         }`}
                       >
@@ -179,11 +179,11 @@ export function HeroInteractive({ dict }: { dict: Dictionary }) {
                     type="button"
                     aria-haspopup="listbox"
                     aria-expanded={listOpen}
-                    aria-labelledby="dept-listbox-label"
+                    aria-labelledby="dept-listbox-label dept-listbox-value"
                     onClick={() => setListOpen((prev) => !prev)}
                     className="pressable flex min-h-[44px] w-full items-center justify-between rounded-[10px] border border-border bg-surface px-3.5 text-left text-base font-medium text-ink hover:border-primary"
                   >
-                    <span className="truncate">{activeDept.name}</span>
+                    <span id="dept-listbox-value" className="truncate">{activeDept.name}</span>
                     <ChevronDown
                       className={`h-4 w-4 shrink-0 text-muted transition-transform duration-150 ${
                         listOpen ? 'rotate-180' : ''
@@ -208,7 +208,7 @@ export function HeroInteractive({ dict }: { dict: Dictionary }) {
                               onClick={() => selectDepartment(dept.id)}
                               className={`flex min-h-[44px] w-full items-center justify-between rounded-[8px] px-3 text-left text-sm font-medium ${
                                 selected
-                                  ? 'bg-primary-tint font-semibold text-primary'
+                                  ? 'bg-primary-tint font-semibold text-accent'
                                   : 'text-ink hover:bg-ground'
                               }`}
                             >
@@ -249,7 +249,7 @@ export function HeroInteractive({ dict }: { dict: Dictionary }) {
                       >
                         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-border" aria-hidden="true" />
                         <div className="mb-3 flex items-center justify-between">
-                          <h2 id="dept-sheet-title" className="font-serif text-lg font-medium text-ink">
+                          <h2 id="dept-sheet-title" className="type-h3 text-ink">
                             {isTr ? 'Bölüm Seçin' : 'Select Department'}
                           </h2>
                           <button
@@ -271,7 +271,7 @@ export function HeroInteractive({ dict }: { dict: Dictionary }) {
                                   onClick={() => selectDepartment(dept.id)}
                                   className={`flex min-h-[48px] w-full items-center justify-between rounded-[10px] border px-4 text-left text-base font-medium ${
                                     selected
-                                      ? 'border-primary bg-primary-tint font-semibold text-primary'
+                                      ? 'border-primary bg-primary-tint font-semibold text-accent'
                                       : 'border-border bg-surface text-ink'
                                   }`}
                                 >
@@ -315,7 +315,7 @@ export function HeroInteractive({ dict }: { dict: Dictionary }) {
                       onClick={() => setSlot(s)}
                       className={`pressable min-h-[44px] rounded-full border px-4 text-sm font-semibold tabular-nums ${
                         slot === s
-                          ? 'border-primary bg-primary-tint text-primary'
+                          ? 'border-primary bg-primary-tint text-accent'
                           : 'border-border bg-surface text-ink hover:border-primary'
                       }`}
                     >

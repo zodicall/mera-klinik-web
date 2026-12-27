@@ -25,6 +25,8 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
+  const [submitting, setSubmitting] = useState(false);
+
   const validate = (): FormErrors => {
     const next: FormErrors = {};
     if (fullName.trim().length < 3) next.fullName = f.errName;
@@ -42,8 +44,12 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
+    setSubmitting(true);
     const code = `MK-${Math.floor(100000 + Math.random() * 900000)}`;
-    setSubmittedRef(code);
+    setTimeout(() => {
+      setSubmitting(false);
+      setSubmittedRef(code);
+    }, 400);
   };
 
   const handleReset = () => {
@@ -67,9 +73,9 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
         <div className="flex items-start gap-3">
           <CheckCircle2 className="h-6 w-6 shrink-0 text-success mt-0.5" aria-hidden="true" />
           <div>
-            <h2 className="font-serif text-2xl font-bold text-ink">{f.successTitle}</h2>
+            <h2 className="type-h2 text-ink">{f.successTitle}</h2>
             <p className="mt-2 text-sm text-muted">{f.successDesc}</p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-md bg-primary-tint px-4 py-2 text-sm font-semibold text-primary">
+            <div className="mt-4 inline-flex items-center gap-2 rounded-md bg-primary-tint px-4 py-2 text-sm font-semibold text-accent">
               <span>{f.refLabel}:</span>
               <span className="font-mono">{submittedRef}</span>
             </div>
@@ -91,7 +97,7 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
       aria-labelledby="contact-form-heading"
       className="rounded-lg border border-border bg-surface p-6 md:p-8 space-y-5"
     >
-      <h2 id="contact-form-heading" className="font-serif text-2xl font-bold text-ink">
+      <h2 id="contact-form-heading" className="type-h2 text-ink">
         {f.heading}
       </h2>
 
@@ -200,7 +206,7 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
             <label
               className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border px-3 text-sm font-semibold ${
                 visitType === 'inperson'
-                  ? 'border-primary bg-primary-tint text-primary'
+                  ? 'border-primary bg-primary-tint text-accent'
                   : 'border-border bg-ground text-ink'
               }`}
             >
@@ -217,7 +223,7 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
             <label
               className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border px-3 text-sm font-semibold ${
                 visitType === 'online'
-                  ? 'border-primary bg-primary-tint text-primary'
+                  ? 'border-primary bg-primary-tint text-accent'
                   : 'border-border bg-ground text-ink'
               }`}
             >
@@ -271,19 +277,9 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between pt-2">
-        <Button type="submit" variant="primary" className="w-full sm:w-auto">
+        <Button type="submit" variant="primary" className="w-full sm:w-auto" disabled={submitting}>
           <Send className="h-4 w-4" aria-hidden="true" />
-          {f.submit}
-        </Button>
-        {/* Stil rehberi disabled buton örneği — KVKK onayı olmadan pasif hızlı gönderim göstergesi */}
-        <Button
-          type="button"
-          variant="secondary"
-          disabled={!consent}
-          onClick={handleSubmit}
-          className="w-full sm:w-auto"
-        >
-          {f.submit} (KVKK)
+          {submitting ? f.submitting : f.submit}
         </Button>
       </div>
     </form>

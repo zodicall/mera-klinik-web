@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Edit2, Loader2, X } from 'lucide-react';
 import { Dictionary } from '@/lib/i18n';
 
@@ -36,7 +36,7 @@ const SLOT_MAP: Record<string, { today: string[]; tomorrow: string[] }> = {
 
 export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDrawerProps) {
   const isTr = dict.lang === 'tr';
-  const depts = dict.services.slice(0, 3);
+  const depts = useMemo(() => dict.services.slice(0, 3), [dict]);
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [mode, setMode] = useState<'in-person' | 'online'>('in-person');
@@ -144,7 +144,7 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
       <div className="flex h-full w-full flex-col bg-surface text-ink sm:max-w-lg sm:border-l sm:border-border">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <h2 id="drawer-title" className="font-serif text-xl font-medium text-ink">
+            <h2 id="drawer-title" className="type-h3 text-ink">
               {isTr ? 'Randevu Al' : 'Book Appointment'}
             </h2>
             <p className="text-sm text-muted">
@@ -172,7 +172,7 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
               <span className="text-muted">·</span>
               <span>{modeLabel}</span>
               <span className="text-muted">·</span>
-              <span className="font-semibold tabular-nums text-primary">
+              <span className="font-semibold tabular-nums text-accent">
                 {dayLabel} {slot}
               </span>
               {doctorName && (
@@ -186,7 +186,7 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="inline-flex min-h-[44px] items-center gap-1 rounded-[10px] px-2.5 text-sm font-semibold text-primary hover:bg-primary-tint"
+                className="inline-flex min-h-[44px] items-center gap-1 rounded-[10px] px-2.5 text-sm font-semibold text-accent hover:bg-primary-tint"
               >
                 <Edit2 className="h-3.5 w-3.5" aria-hidden="true" />
                 {isTr ? 'Değiştir' : 'Edit'}
@@ -211,7 +211,7 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
                       onClick={() => setMode(m)}
                       className={`pressable min-h-[44px] rounded-full border px-4 text-sm font-semibold ${
                         mode === m
-                          ? 'border-primary bg-primary-tint text-primary'
+                          ? 'border-primary bg-primary-tint text-accent'
                           : 'border-border bg-surface text-ink hover:border-primary'
                       }`}
                     >
@@ -234,7 +234,7 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
                       onClick={() => handleDeptChange(dept.id)}
                       className={`pressable flex min-h-[48px] items-center justify-between rounded-[10px] border px-4 py-2.5 text-left ${
                         deptId === dept.id
-                          ? 'border-primary bg-primary-tint text-primary'
+                          ? 'border-primary bg-primary-tint text-accent'
                           : 'border-border bg-surface text-ink hover:border-primary'
                       }`}
                     >
@@ -264,7 +264,7 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
                           if (list[0]) setSlot(list[0]);
                         }}
                         className={`min-h-[44px] rounded-full px-3.5 text-sm font-semibold ${
-                          day === d ? 'bg-primary-tint text-primary' : 'text-muted hover:text-ink'
+                          day === d ? 'bg-primary-tint text-accent' : 'text-muted hover:text-ink'
                         }`}
                       >
                         {d === 'today' ? (isTr ? 'Bugün' : 'Today') : isTr ? 'Yarın' : 'Tomorrow'}
@@ -275,7 +275,7 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
 
                 {loadingSlots ? (
                   <div className="flex items-center gap-2 rounded-[10px] border border-border bg-ground p-4 text-sm text-muted">
-                    <Loader2 className="h-4 w-4 animate-spin text-primary" aria-hidden="true" />
+                    <Loader2 className="h-4 w-4 animate-spin text-accent" aria-hidden="true" />
                     <span>{isTr ? 'Saatler yükleniyor…' : 'Loading slots…'}</span>
                   </div>
                 ) : visibleSlots.length === 0 ? (
@@ -289,7 +289,7 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
                         setDay('tomorrow');
                         setSlot(deptSlots.tomorrow[0]);
                       }}
-                      className="pressable mt-3 inline-flex min-h-[44px] items-center rounded-[10px] border border-primary bg-surface px-4 text-sm font-semibold text-primary hover:bg-primary-tint"
+                      className="pressable mt-3 inline-flex min-h-[44px] items-center rounded-[10px] border border-primary bg-surface px-4 text-sm font-semibold text-accent hover:bg-primary-tint"
                     >
                       {isTr ? 'Yarın 10:00 saatini seç' : 'Select tomorrow 10:00'}
                     </button>
@@ -391,7 +391,7 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="pressable min-h-[48px] flex-1 rounded-[10px] border border-primary bg-surface px-4 text-base font-semibold text-primary hover:bg-primary-tint"
+                  className="pressable min-h-[48px] flex-1 rounded-[10px] border border-primary bg-surface px-4 text-base font-semibold text-accent hover:bg-primary-tint"
                 >
                   {isTr ? 'Geri' : 'Back'}
                 </button>
@@ -409,11 +409,11 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
 
           {step === 3 && (
             <div className="space-y-5 text-center">
-              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-tint text-primary">
+              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-tint text-accent">
                 <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="font-serif text-2xl font-medium text-ink">
+                <h3 className="type-h3 text-ink">
                   {isTr ? 'Randevunuz Onaylandı' : 'Appointment Confirmed'}
                 </h3>
                 <p className="mt-1 text-sm text-muted">
@@ -423,7 +423,7 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
 
               <div className="rounded-[10px] border border-border bg-ground p-5">
                 <p className="text-sm text-muted">{isTr ? 'Randevu Kodu' : 'Booking Reference'}</p>
-                <p className="mt-1 font-mono text-2xl font-semibold tracking-wider text-primary">
+                <p className="mt-1 font-mono text-2xl font-semibold tracking-wider text-accent">
                   {refCode}
                 </p>
                 <p className="mt-2 text-sm text-muted">
@@ -437,7 +437,7 @@ export function AppointmentDrawer({ open, onClose, dict, seed }: AppointmentDraw
                   setStep(1);
                   onClose();
                 }}
-                className="pressable flex min-h-[48px] w-full items-center justify-center rounded-[10px] border border-primary bg-surface px-5 text-base font-semibold text-primary hover:bg-primary-tint"
+                className="pressable flex min-h-[48px] w-full items-center justify-center rounded-[10px] border border-primary bg-surface px-5 text-base font-semibold text-accent hover:bg-primary-tint"
               >
                 {isTr ? 'Tamam' : 'Done'}
               </button>

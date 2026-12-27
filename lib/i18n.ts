@@ -1,6 +1,11 @@
 export type Locale = 'tr' | 'en';
 
-export const SITE_URL = 'https://mera-klinik.vercel.app';
+// Vercel canli adresi otomatik verir; ozel domain icin NEXT_PUBLIC_SITE_URL tanimlanir.
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:3000');
 
 export const ROUTE_MAP: Record<string, Record<Locale, string>> = {
   home: { tr: '/tr', en: '/en' },
@@ -328,9 +333,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       cta: 'İletişim ve Randevu Formuna Git',
     },
     servicesPage: {
-      title: 'Hizmetler, Ücretler ve Akıllı Triyaj',
-      subtitle:
-        'Branşları filtreleyin, randevu öncesi ücretleri inceleyin veya aşağıdaki akıllı ön değerlendirme aracıyla size uygun bölümü bulun.',
+      title: 'Bölümler ve Ücretler',
+      subtitle: 'Üç bölümün muayene süresini, yüz yüze ve online ücretini randevu almadan önce karşılaştırın.',
       filterAll: 'Tümü',
       filterPrimary: 'Birinci Basamak',
       filterSpecialist: 'Uzmanlık',
@@ -347,7 +351,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       colDuration: 'Süre',
       colInPerson: 'Yüz Yüze',
       colOnline: 'Online',
-      colSlot: 'En Erken Slot',
+      colSlot: 'En Yakın Saat',
     },
     doctorsPage: {
       title: 'Hekim Kadrosu ve Klinik Yaklaşımı',
@@ -383,8 +387,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         department: 'Poliklinik Bölümü',
         departmentPlaceholder: 'Bölüm seçiniz',
         visitType: 'Görüşme Türü',
-        visitInPerson: 'Yüz Yüze (Klinik)',
-        visitOnline: 'Online Görüntülü',
+        visitInPerson: 'Yüz Yüze',
+        visitOnline: 'Online',
         message: 'Kısa Şikayet veya Not (İsteğe bağlı)',
         messagePlaceholder: 'Tercih ettiğiniz gün/saat veya kısa ön bilgi...',
         consent: 'Kişisel verilerimin randevu planlaması amacıyla işlenmesini onaylıyorum (KVKK).',
@@ -463,42 +467,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         slots: ['Yarın 10:00', 'Yarın 11:30', 'Yarın 14:00'],
         symptoms: ['Cilt döküntüsü, kaşıntı veya leke', 'Saç dökülmesi ve akne takibi'],
       },
-      {
-        id: 'pediatri',
-        category: 'primary',
-        specialtySchema: 'https://schema.org/Pediatric',
-        name: 'Çocuk Sağlığı (Pediatri)',
-        summary: 'Büyüme-gelişim takibi, dijital aşı takvimi ve çocukluk çağı enfeksiyon muayeneleri.',
-        duration: '30 dk',
-        feeInPerson: '1.950 TL',
-        feeOnline: '1.300 TL',
-        nextSlot: 'Bugün 16:10',
-        symptoms: ['Çocuklarda ateş, öksürük', 'Aşı ve gelişim kontrolü'],
-      },
-      {
-        id: 'psikiyatri',
-        category: 'specialist',
-        specialtySchema: 'https://schema.org/Psychiatric',
-        name: 'Psikiyatri ve Uyku Sağlığı',
-        summary: 'Uyku bozuklukları, kaygı yönetimi ve mahremiyet odaklı yüz yüze veya online görüşme.',
-        duration: '40 dk',
-        feeInPerson: '2.600 TL',
-        feeOnline: '2.200 TL',
-        nextSlot: 'Yarın 11:00',
-        symptoms: ['Uyku düzensizliği, stres, kaygı'],
-      },
-      {
-        id: 'checkup',
-        category: 'diagnostics',
-        specialtySchema: 'https://schema.org/PublicHealth',
-        name: 'Akıllı Check-Up ve Laboratuvar',
-        summary: 'Yaş ve risk profiline göre kişiselleştirilmiş kan paneli, EKG ve aynı gün dijital raporlama.',
-        duration: '60 dk',
-        feeInPerson: '4.500 TL',
-        feeOnline: '—',
-        nextSlot: 'Yarın 08:45',
-        symptoms: ['Yıllık kapsamlı sağlık taraması'],
-      },
     ],
     physicians: [
       {
@@ -572,13 +540,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         urgency: 'Standart randevu',
         actionNote: 'İlk ön değerlendirme online yapılabilir; dermatoskopi gerektiren ben kontrolleri klinikte gerçekleştirilir.',
       },
-      {
-        id: 'child',
-        label: 'Çocuklarda ateş, öksürük veya aşı/gelişim takibi',
-        recommendedDept: 'Çocuk Sağlığı (Pediatri)',
-        urgency: 'Aynı gün uygun',
-        actionNote: 'Yüksek ateş ve solunum şikayetlerinde aynı gün yüz yüze muayene önerilir.',
-      },
     ],
   },
   en: {
@@ -637,7 +598,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           label: '02 / Smart Triage',
           title: 'Right specialty on your first visit',
           desc: 'Guided pre-check maps your symptom group to the appropriate department and visit duration.',
-          metric: '6 specialties',
+          metric: '3 specialties',
         },
         {
           label: '03 / Digital Portal',
@@ -680,9 +641,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       cta: 'Go to Contact & Booking Form',
     },
     servicesPage: {
-      title: 'Services, Fees & Smart Triage',
-      subtitle:
-        'Filter departments, compare transparent visit fees, or use the symptom orientation guide below to find the right clinic unit.',
+      title: 'Departments and Fees',
+      subtitle: 'Compare visit length and in-person or online fees for all three departments before you book.',
       filterAll: 'All',
       filterPrimary: 'Primary Care',
       filterSpecialist: 'Specialists',
@@ -815,42 +775,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         slots: ['Tomorrow 10:00', 'Tomorrow 11:30', 'Tomorrow 14:00'],
         symptoms: ['Skin rash, itching, mole check', 'Acne or hair loss consultation'],
       },
-      {
-        id: 'pediatri',
-        category: 'primary',
-        specialtySchema: 'https://schema.org/Pediatric',
-        name: 'Pediatrics',
-        summary: 'Child growth tracking, digital vaccination schedules, and same-day pediatric illness visits.',
-        duration: '30 min',
-        feeInPerson: '1,950 TRY',
-        feeOnline: '1,300 TRY',
-        nextSlot: 'Today 16:10',
-        symptoms: ['Pediatric fever or cough', 'Vaccination & growth check'],
-      },
-      {
-        id: 'psikiyatri',
-        category: 'specialist',
-        specialtySchema: 'https://schema.org/Psychiatric',
-        name: 'Psychiatry & Sleep Health',
-        summary: 'Confidential in-person and video consultations for sleep disorders, anxiety, and stress management.',
-        duration: '40 min',
-        feeInPerson: '2,600 TRY',
-        feeOnline: '2,200 TRY',
-        nextSlot: 'Tomorrow 11:00',
-        symptoms: ['Insomnia, stress, anxiety'],
-      },
-      {
-        id: 'checkup',
-        category: 'diagnostics',
-        specialtySchema: 'https://schema.org/PublicHealth',
-        name: 'Smart Check-Up & Lab',
-        summary: 'Age-tailored blood panels, resting ECG, and same-day digital clinician review.',
-        duration: '60 min',
-        feeInPerson: '4,500 TRY',
-        feeOnline: '—',
-        nextSlot: 'Tomorrow 08:45',
-        symptoms: ['Annual preventive health screening'],
-      },
     ],
     physicians: [
       {
@@ -923,13 +847,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         recommendedDept: 'Dermatology',
         urgency: 'Standard visit',
         actionNote: 'Initial guidance can start online; dermoscopy mole checks are performed in clinic.',
-      },
-      {
-        id: 'child',
-        label: 'Pediatric fever, cough, or vaccination & growth check',
-        recommendedDept: 'Pediatrics',
-        urgency: 'Same-day available',
-        actionNote: 'Same-day in-person exam is recommended for high fever or respiratory symptoms.',
       },
     ],
   },

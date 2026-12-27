@@ -118,12 +118,12 @@ export function AskAiCard({ lang }: { lang: Locale }) {
         <div className="rounded-[14px] border border-border bg-ground p-6 md:p-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-1.5 rounded-md bg-primary-tint px-2.5 py-1 text-xs font-semibold text-primary">
+              <div className="inline-flex items-center gap-1.5 rounded-md bg-primary-tint px-2.5 py-1 text-xs font-semibold text-accent">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{isTr ? 'Yapay Zekaya Sor · Akıllı Ön Yönlendirme' : 'Ask AI · Smart Department Guide'}</span>
               </div>
 
-              <h2 id="ask-ai-heading" className="mt-3 font-serif text-2xl font-normal text-ink md:text-3xl">
+              <h2 id="ask-ai-heading" className="type-h2 mt-3 text-ink">
                 {isTr ? 'Hangi bölüme gideceğinizden emin değil misiniz?' : 'Not sure which department to book?'}
               </h2>
               <p className="mt-2 text-base text-muted">
@@ -143,7 +143,7 @@ export function AskAiCard({ lang }: { lang: Locale }) {
                       onClick={() => handleChip(chip.id, chip.query)}
                       className={`min-h-[44px] rounded-[10px] border px-3.5 text-sm font-semibold transition-colors ${
                         selected
-                          ? 'border-primary bg-primary-tint text-primary'
+                          ? 'border-primary bg-primary-tint text-accent'
                           : 'border-border bg-surface text-ink hover:border-primary/40'
                       }`}
                     >
@@ -167,7 +167,7 @@ export function AskAiCard({ lang }: { lang: Locale }) {
                 />
                 <button
                   type="submit"
-                  className="pressable inline-flex min-h-[48px] items-center justify-center rounded-[10px] border border-primary bg-surface px-5 text-base font-semibold text-primary hover:bg-primary-tint"
+                  className="pressable inline-flex min-h-[48px] items-center justify-center rounded-[10px] border border-primary bg-surface px-5 text-base font-semibold text-accent hover:bg-primary-tint"
                 >
                   {isTr ? 'Yönlendir' : 'Suggest'}
                 </button>
@@ -180,7 +180,7 @@ export function AskAiCard({ lang }: { lang: Locale }) {
                   {isTr ? 'Önerilen Bölüm' : 'Recommended Department'}
                 </p>
                 <div className="mt-1.5 flex items-baseline justify-between gap-2">
-                  <h3 className="font-serif text-2xl font-medium text-primary">{result.deptName}</h3>
+                  <h3 className="type-h3 text-accent">{result.deptName}</h3>
                   <span className="text-xs font-semibold tabular-nums text-muted">{result.duration}</span>
                 </div>
                 <p className="mt-1 text-sm font-medium text-ink">{result.doctorName}</p>

@@ -20,7 +20,7 @@ export function BookTriggerButton({
   const styles =
     variant === 'primary'
       ? 'bg-primary text-white border border-primary hover:bg-primary-hover'
-      : 'bg-surface text-primary border border-primary hover:bg-primary-tint';
+      : 'bg-surface text-accent border border-primary hover:bg-primary-tint';
 
   return (
     <button
