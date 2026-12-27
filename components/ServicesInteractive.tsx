@@ -28,11 +28,11 @@ export function ServicesInteractive({ dict }: { dict: Dictionary }) {
                 className="group flex flex-col justify-between rounded-[14px] border border-border bg-surface p-6 transition-colors hover:border-primary/40"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-primary">
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-accent">
                     <span className="rounded-md bg-primary-tint px-2.5 py-1">{dept.nextSlot}</span>
                     <span className="text-muted">{dept.duration}</span>
                   </div>
-                  <h3 className="mt-3 font-serif text-xl font-semibold text-ink group-hover:text-primary">
+                  <h3 className="type-h3 mt-3 text-ink group-hover:text-accent">
                     {dept.name}
                   </h3>
                   <p className="mt-2 text-sm text-muted">{dept.summary}</p>
@@ -47,7 +47,7 @@ export function ServicesInteractive({ dict }: { dict: Dictionary }) {
                     <span className="text-muted">{dict.servicesPreview.onlineLabel}</span>
                     <span className="font-semibold text-ink">{dept.feeOnline}</span>
                   </div>
-                  <div className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
                     <span>{isTr ? 'Bölüm detayı' : 'Department details'}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </div>
@@ -59,7 +59,7 @@ export function ServicesInteractive({ dict }: { dict: Dictionary }) {
       </section>
 
       <section aria-labelledby="fee-table-heading">
-        <h2 id="fee-table-heading" className="font-serif text-2xl font-bold text-ink">
+        <h2 id="fee-table-heading" className="type-h2 text-ink">
           {dict.servicesPage.feeTableHeading}
         </h2>
         <div className="mt-5 overflow-x-auto rounded-[14px] border border-border bg-surface">
@@ -80,7 +80,7 @@ export function ServicesInteractive({ dict }: { dict: Dictionary }) {
                   <td className="px-4 py-3.5 text-muted">{d.duration}</td>
                   <td className="px-4 py-3.5 font-semibold text-ink">{d.feeInPerson}</td>
                   <td className="px-4 py-3.5 text-ink">{d.feeOnline}</td>
-                  <td className="px-4 py-3.5 font-medium text-primary">{d.nextSlot}</td>
+                  <td className="px-4 py-3.5 font-medium text-accent">{d.nextSlot}</td>
                 </tr>
               ))}
             </tbody>

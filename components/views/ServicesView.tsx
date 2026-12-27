@@ -13,9 +13,9 @@ export function ServicesView({ lang }: { lang: Locale }) {
       <LangSync lang={lang} />
       <Header dict={dict} />
       <main id="main-content" className="flex-1 py-12 md:py-16">
-        <div className="mx-auto max-w-grid px-5 md:px-10 lg:px-20">
+        <div className="mx-auto max-w-grid px-5 md:px-8 lg:px-10">
           <div className="max-w-3xl pb-8">
-            <h1 className="font-serif text-3xl font-bold text-ink md:text-4xl">
+            <h1 className="type-h1 text-ink">
               {dict.servicesPage.title}
             </h1>
             <p className="mt-3 text-base text-muted md:text-lg">{dict.servicesPage.subtitle}</p>

@@ -116,7 +116,7 @@ export function Header({ dict }: HeaderProps) {
                   aria-current={active ? 'page' : undefined}
                   className={`inline-flex min-h-[44px] items-center border-b-2 text-sm font-medium transition-colors ${
                     active
-                      ? 'border-primary font-semibold text-primary'
+                      ? 'border-primary font-semibold text-accent'
                       : 'border-transparent text-muted hover:text-ink'
                   }`}
                 >
@@ -130,7 +130,7 @@ export function Header({ dict }: HeaderProps) {
             <ThemeToggle />
             <Link
               href={switchHref}
-              aria-label={dict.nav.switchLangLabel}
+              aria-label={`${otherLang.toUpperCase()} — ${dict.nav.switchLangLabel}`}
               className="pressable inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] text-sm font-semibold uppercase tracking-wider text-muted hover:bg-ground hover:text-ink"
             >
               {otherLang.toUpperCase()}
@@ -144,7 +144,7 @@ export function Header({ dict }: HeaderProps) {
               }}
               className={`pressable hidden min-h-[48px] items-center justify-center rounded-[10px] px-5 text-sm font-semibold sm:inline-flex ${
                 heroVisible
-                  ? 'border border-primary bg-surface text-primary hover:bg-primary-tint'
+                  ? 'border border-primary bg-surface text-accent hover:bg-primary-tint'
                   : 'border border-primary bg-primary text-white hover:bg-primary-hover'
               }`}
             >
@@ -176,7 +176,7 @@ export function Header({ dict }: HeaderProps) {
                     aria-current={active ? 'page' : undefined}
                     onClick={() => setMenuOpen(false)}
                     className={`flex min-h-[48px] items-center rounded-[10px] px-3 text-base font-medium ${
-                      active ? 'bg-primary-tint font-semibold text-primary' : 'text-ink hover:bg-ground'
+                      active ? 'bg-primary-tint font-semibold text-accent' : 'text-ink hover:bg-ground'
                     }`}
                   >
                     {item.label}

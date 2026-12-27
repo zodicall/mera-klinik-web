@@ -22,7 +22,7 @@ export function DepartmentDetailView({ lang, slug }: { lang: Locale; slug: strin
         <div className="mx-auto max-w-grid px-5 md:px-8 lg:px-10">
           <Link
             href={ROUTE_MAP.services[lang]}
-            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{isTr ? 'Tüm bölümlere dön' : 'Back to all departments'}</span>
@@ -30,10 +30,10 @@ export function DepartmentDetailView({ lang, slug }: { lang: Locale; slug: strin
 
           <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="inline-flex rounded-[6px] bg-primary-tint px-2.5 py-1 text-sm font-semibold tabular-nums text-primary">
+              <span className="inline-flex rounded-[6px] bg-primary-tint px-2.5 py-1 text-sm font-semibold tabular-nums text-accent">
                 {isTr ? 'En yakın saat:' : 'Earliest slot:'} {service.nextSlot}
               </span>
-              <h1 className="mt-3 font-serif text-3xl font-normal text-ink md:text-4xl">
+              <h1 className="type-h1 mt-3 text-ink">
                 {service.name}
               </h1>
               <p className="mt-3 text-base leading-relaxed text-muted">{service.summary}</p>
@@ -50,20 +50,20 @@ export function DepartmentDetailView({ lang, slug }: { lang: Locale; slug: strin
                 <div>
                   <p className="text-sm text-muted">{isTr ? 'Ortalama Süre' : 'Average Duration'}</p>
                   <p className="mt-1 inline-flex items-center gap-1.5 font-serif text-2xl tabular-nums text-ink">
-                    <Clock className="h-5 w-5 text-primary" aria-hidden="true" />
+                    <Clock className="h-5 w-5 text-accent" aria-hidden="true" />
                     {service.duration}
                   </p>
                 </div>
               </div>
 
               <section aria-labelledby="symptoms-heading" className="mt-8">
-                <h2 id="symptoms-heading" className="font-serif text-2xl font-normal text-ink">
+                <h2 id="symptoms-heading" className="type-h2 text-ink">
                   {isTr ? 'Hangi durumlarda başvurulur?' : 'When to book this department'}
                 </h2>
                 <ul className="mt-4 space-y-2.5">
                   {service.symptoms.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-base text-ink">
-                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -95,10 +95,10 @@ export function DepartmentDetailView({ lang, slug }: { lang: Locale; slug: strin
                   />
                 </div>
                 <div className="p-5">
-                  <p className="text-sm font-semibold text-primary">
+                  <p className="text-sm font-semibold text-accent">
                     {isTr ? 'Bölüm Hekimi' : 'Department Physician'}
                   </p>
-                  <h2 className="mt-1 font-serif text-2xl font-medium text-ink">{doctor.roleTitle}</h2>
+                  <h2 className="type-h2 mt-1 text-ink">{doctor.roleTitle}</h2>
                   <p className="mt-1 text-sm text-muted">{doctor.experience} · {doctor.languages.join(' · ')}</p>
                   <p className="mt-3 text-sm text-ink">{doctor.focus}</p>
                 </div>

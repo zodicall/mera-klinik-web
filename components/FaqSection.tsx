@@ -48,10 +48,10 @@ export function FaqSection({ lang }: { lang: Locale }) {
 
   return (
     <section aria-labelledby="faq-heading" className="border-t border-border bg-surface py-16 md:py-24">
-      <div className="mx-auto max-w-grid px-5 md:px-10 lg:px-16">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div className="mx-auto max-w-grid px-5 md:px-8 lg:px-10">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 id="faq-heading" className="font-serif text-3xl font-normal text-ink md:text-4xl">
+            <h2 id="faq-heading" className="type-h2 text-ink">
               {isTr ? 'Sık Sorulanlar' : 'Questions'}
             </h2>
             <p className="mt-2 text-sm text-muted">
@@ -71,10 +71,10 @@ export function FaqSection({ lang }: { lang: Locale }) {
                       aria-expanded={open}
                       className="flex w-full items-center justify-between gap-4 py-5 text-left"
                     >
-                      <span className="font-serif text-lg font-medium text-ink">{item.q}</span>
+                      <span className="type-h3 text-ink">{item.q}</span>
                       <ChevronDown
                         className={`h-4 w-4 shrink-0 text-muted transition-transform duration-200 ${
-                          open ? 'rotate-180 text-primary' : ''
+                          open ? 'rotate-180 text-accent' : ''
                         }`}
                         aria-hidden="true"
                       />

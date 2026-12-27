@@ -8,8 +8,8 @@ const BASE_CLASSES =
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: 'bg-primary text-white border border-primary hover:bg-primary-hover hover:border-primary-hover',
-  secondary: 'bg-surface text-primary border border-primary hover:bg-primary-tint',
-  text: 'bg-transparent text-primary border border-transparent hover:bg-primary-tint px-3',
+  secondary: 'bg-surface text-accent border border-primary hover:bg-primary-tint',
+  text: 'bg-transparent text-accent border border-transparent hover:bg-primary-tint px-3',
 };
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

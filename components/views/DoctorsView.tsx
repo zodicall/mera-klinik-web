@@ -18,7 +18,7 @@ export function DoctorsView({ lang }: { lang: Locale }) {
       <main id="main-content" className="flex-1 py-12 md:py-16">
         <div className="mx-auto max-w-grid px-5 md:px-8 lg:px-10">
           <div className="max-w-2xl border-b border-border pb-8">
-            <h1 className="font-serif text-3xl font-normal text-ink md:text-4xl">
+            <h1 className="type-h1 text-ink">
               {dict.doctorsPage.title}
             </h1>
             <p className="mt-3 text-base text-muted">{dict.doctorsPage.subtitle}</p>
@@ -46,29 +46,29 @@ export function DoctorsView({ lang }: { lang: Locale }) {
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <span className="inline-flex rounded-[6px] bg-primary-tint px-2.5 py-1 text-sm font-semibold tabular-nums text-primary">
+                      <span className="inline-flex rounded-[6px] bg-primary-tint px-2.5 py-1 text-sm font-semibold tabular-nums text-accent">
                         {isTr ? 'En yakın:' : 'Next:'} {doc.nextSlot}
                       </span>
-                      <h3 className="mt-3 font-serif text-xl font-medium text-ink">
+                      <h3 className="type-h3 mt-3 text-ink">
                         {doc.roleTitle}
                       </h3>
-                      <p className="mt-0.5 text-sm font-semibold text-primary">{doc.specialty}</p>
+                      <p className="mt-0.5 text-sm font-semibold text-accent">{doc.specialty}</p>
                       <p className="mt-1 text-sm text-muted">{doc.experience}</p>
                       <p className="mt-3 text-sm leading-relaxed text-ink">{doc.focus}</p>
 
                       <dl className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
                         <div className="flex items-center gap-2 text-muted">
-                          <Clock className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                          <Clock className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                           <dt className="sr-only">{dict.doctorsPage.hoursLabel}</dt>
                           <dd>{doc.hours}</dd>
                         </div>
                         <div className="flex items-center gap-2 text-muted">
-                          <Globe className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                          <Globe className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                           <dt className="sr-only">{dict.doctorsPage.languagesLabel}</dt>
                           <dd>{doc.languages.join(' · ')}</dd>
                         </div>
                         <div className="flex items-center gap-2 text-muted">
-                          <Video className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                          <Video className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                           <dt className="sr-only">{dict.doctorsPage.modeLabel}</dt>
                           <dd>{doc.mode}</dd>
                         </div>

@@ -8,11 +8,11 @@ export function Footer({ dict }: { dict: Dictionary }) {
   return (
     <footer className="border-t border-border bg-ground text-ink">
       <div className="mx-auto max-w-grid px-5 py-12 md:px-8 lg:px-10">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
           <div className="md:col-span-5">
             <Link
               href={ROUTE_MAP.home[dict.lang]}
-              className="font-serif text-xl font-semibold tracking-[0.22em] text-ink"
+              className="inline-flex min-h-[44px] items-center font-serif text-xl font-semibold tracking-[0.22em] text-ink"
             >
               MERA
             </Link>
@@ -32,22 +32,22 @@ export function Footer({ dict }: { dict: Dictionary }) {
             </h3>
             <ul className="mt-3 space-y-1.5 text-sm">
               <li>
-                <Link href={ROUTE_MAP.home[dict.lang]} className="inline-flex min-h-[44px] items-center text-muted hover:text-primary">
+                <Link href={ROUTE_MAP.home[dict.lang]} className="inline-flex min-h-[44px] items-center text-muted hover:text-accent">
                   {isTr ? 'Ana Sayfa' : 'Home'}
                 </Link>
               </li>
               <li>
-                <Link href={ROUTE_MAP.services[dict.lang]} className="inline-flex min-h-[44px] items-center text-muted hover:text-primary">
+                <Link href={ROUTE_MAP.services[dict.lang]} className="inline-flex min-h-[44px] items-center text-muted hover:text-accent">
                   {isTr ? 'Bölümler' : 'Departments'}
                 </Link>
               </li>
               <li>
-                <Link href={ROUTE_MAP.doctors[dict.lang]} className="inline-flex min-h-[44px] items-center text-muted hover:text-primary">
+                <Link href={ROUTE_MAP.doctors[dict.lang]} className="inline-flex min-h-[44px] items-center text-muted hover:text-accent">
                   {isTr ? 'Hekimler' : 'Physicians'}
                 </Link>
               </li>
               <li>
-                <Link href={ROUTE_MAP.contact[dict.lang]} className="inline-flex min-h-[44px] items-center text-muted hover:text-primary">
+                <Link href={ROUTE_MAP.contact[dict.lang]} className="inline-flex min-h-[44px] items-center text-muted hover:text-accent">
                   {isTr ? 'İletişim' : 'Contact'}
                 </Link>
               </li>

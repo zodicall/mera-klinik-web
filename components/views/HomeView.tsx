@@ -35,12 +35,12 @@ export function HomeView({ lang }: { lang: Locale }) {
         >
           <div className="mx-auto max-w-grid px-5 md:px-8 lg:px-10">
             <div className="flex items-end justify-between gap-4">
-              <h2 id="services-heading" className="font-serif text-3xl font-normal text-ink md:text-4xl">
+              <h2 id="services-heading" className="type-h2 text-ink">
                 {isTr ? 'Bölümler' : 'Departments'}
               </h2>
               <Link
                 href={ROUTE_MAP.services[lang]}
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
               >
                 <span>{isTr ? 'Tümünü gör' : 'View all'}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -56,13 +56,13 @@ export function HomeView({ lang }: { lang: Locale }) {
                   className="pressable flex min-h-[88px] items-center justify-between gap-4 px-4 py-3.5 hover:bg-ground"
                 >
                   <div className="min-w-0">
-                    <h3 className="font-serif text-lg font-medium text-ink">{service.name}</h3>
+                    <h3 className="type-h3 text-ink">{service.name}</h3>
                     <p className="mt-0.5 line-clamp-1 text-sm text-muted">
                       {service.duration} · {service.summary}
                     </p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <p className="text-sm font-semibold tabular-nums text-primary">{service.nextSlot}</p>
+                    <p className="text-sm font-semibold tabular-nums text-accent">{service.nextSlot}</p>
                     <p className="mt-0.5 text-sm font-semibold tabular-nums text-ink">{service.feeInPerson}</p>
                   </div>
                 </Link>
@@ -78,10 +78,10 @@ export function HomeView({ lang }: { lang: Locale }) {
                   className="pressable group flex flex-col justify-between rounded-[10px] border border-border bg-surface p-6 hover:border-primary"
                 >
                   <div>
-                    <span className="inline-flex items-center rounded-[6px] bg-primary-tint px-2.5 py-1 text-sm font-semibold tabular-nums text-primary">
+                    <span className="inline-flex items-center rounded-[6px] bg-primary-tint px-2.5 py-1 text-sm font-semibold tabular-nums text-accent">
                       {service.nextSlot}
                     </span>
-                    <h3 className="mt-4 font-serif text-2xl font-medium text-ink group-hover:text-primary">
+                    <h3 className="type-h3 mt-4 text-ink group-hover:text-accent">
                       {service.name}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -92,7 +92,7 @@ export function HomeView({ lang }: { lang: Locale }) {
                   <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
                     <span className="font-serif text-xl tabular-nums text-ink">{service.feeInPerson}</span>
                     <ArrowRight
-                      className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary"
+                      className="h-4 w-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent"
                       aria-hidden="true"
                     />
                   </div>
@@ -113,19 +113,19 @@ export function HomeView({ lang }: { lang: Locale }) {
         >
           <div className="mx-auto max-w-grid px-5 md:px-8 lg:px-10">
             <div className="flex items-end justify-between gap-4">
-              <h2 id="doctors-heading" className="font-serif text-3xl font-normal text-ink md:text-4xl">
+              <h2 id="doctors-heading" className="type-h2 text-ink">
                 {isTr ? 'Hekimler' : 'Physicians'}
               </h2>
               <Link
                 href={ROUTE_MAP.doctors[lang]}
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
               >
                 <span>{isTr ? 'Tüm kadro' : 'All physicians'}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {dict.physicians.map((doc) => (
                 <article
                   key={doc.id}
@@ -143,19 +143,19 @@ export function HomeView({ lang }: { lang: Locale }) {
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <h3 className="font-serif text-xl font-medium text-ink">{doc.roleTitle}</h3>
+                      <h3 className="type-h3 text-ink">{doc.roleTitle}</h3>
                       <p className="mt-1 text-sm text-muted">{doc.specialty}</p>
                       <p className="mt-2 text-sm text-muted">
                         {doc.languages.join(' · ')}
                       </p>
                     </div>
                     <div className="mt-4 flex items-center justify-between border-t border-border pt-3.5 text-sm">
-                      <span className="font-semibold tabular-nums text-primary">
+                      <span className="font-semibold tabular-nums text-accent">
                         {isTr ? 'En yakın:' : 'Next:'} {doc.nextSlot}
                       </span>
                       <Link
                         href={ROUTE_MAP.doctors[lang]}
-                        className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-ink hover:text-primary"
+                        className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-ink hover:text-accent"
                       >
                         <span>{isTr ? 'Profil' : 'Profile'}</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -177,11 +177,11 @@ export function HomeView({ lang }: { lang: Locale }) {
           <div className="mx-auto max-w-grid px-5 md:px-8 lg:px-10">
             <div className="flex flex-col justify-between gap-6 rounded-[14px] border border-primary/25 bg-surface p-6 md:flex-row md:items-center md:p-8">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-1.5 rounded-md bg-primary-tint px-2.5 py-1 text-xs font-semibold text-primary">
+                <div className="inline-flex items-center gap-1.5 rounded-md bg-primary-tint px-2.5 py-1 text-xs font-semibold text-accent">
                   <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{isTr ? 'Antalya · Uluslararası Hasta' : 'Antalya · International Patients'}</span>
                 </div>
-                <h2 id="antalya-heading" className="mt-3 font-serif text-2xl font-normal text-ink md:text-3xl">
+                <h2 id="antalya-heading" className="type-h2 mt-3 text-ink">
                   {isTr
                     ? 'Yurt dışından Antalya’ya planlı muayene desteği'
                     : 'Planned outpatient care for international visitors in Antalya'}
@@ -216,10 +216,10 @@ export function HomeView({ lang }: { lang: Locale }) {
           <div className="mx-auto max-w-grid px-5 md:px-8 lg:px-10">
             <div className="grid grid-cols-1 items-start gap-8 rounded-[10px] border border-border bg-ground p-6 sm:p-8 lg:grid-cols-12">
               <div className="lg:col-span-6">
-                <p className="text-sm font-semibold text-primary">
+                <p className="text-sm font-semibold text-accent">
                   {isTr ? 'Ulaşım' : 'Location'}
                 </p>
-                <h2 id="visit-heading" className="mt-2 font-serif text-3xl font-normal text-ink">
+                <h2 id="visit-heading" className="type-h2 mt-2 text-ink">
                   {isTr ? 'Konyaaltı, Antalya' : 'Konyaaltı, Antalya'}
                 </h2>
                 <p className="mt-3 text-base text-muted">{dict.footer.address}</p>
@@ -235,7 +235,7 @@ export function HomeView({ lang }: { lang: Locale }) {
                     href="https://www.google.com/maps/search/?api=1&query=Konyaalti+Antalya+Turkey"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pressable inline-flex min-h-[48px] items-center gap-2 rounded-[10px] border border-primary bg-surface px-5 text-base font-semibold text-primary hover:bg-primary-tint"
+                    className="pressable inline-flex min-h-[48px] items-center gap-2 rounded-[10px] border border-primary bg-surface px-5 text-base font-semibold text-accent hover:bg-primary-tint"
                   >
                     <MapPin className="h-4 w-4" aria-hidden="true" />
                     <span>{isTr ? 'Yol tarifi al' : 'Get directions'}</span>
@@ -243,7 +243,7 @@ export function HomeView({ lang }: { lang: Locale }) {
                   </a>
                   <Link
                     href={ROUTE_MAP.contact[lang]}
-                    className="pressable inline-flex min-h-[48px] items-center gap-2 rounded-[10px] px-4 text-base font-semibold text-primary hover:bg-primary-tint"
+                    className="pressable inline-flex min-h-[48px] items-center gap-2 rounded-[10px] px-4 text-base font-semibold text-accent hover:bg-primary-tint"
                   >
                     <span>{isTr ? 'İletişim formu' : 'Contact form'}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
