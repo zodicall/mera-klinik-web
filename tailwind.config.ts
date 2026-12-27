@@ -42,7 +42,7 @@ const config: Config = {
         lg: '14px',
       },
       maxWidth: {
-        grid: '1200px',
+        grid: '1280px',
       },
       spacing: {
         'section-y': 'var(--space-section-y)',

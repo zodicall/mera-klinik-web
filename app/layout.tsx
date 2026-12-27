@@ -1,20 +1,26 @@
 import type { Metadata, Viewport } from 'next';
-import { Source_Sans_3, Source_Serif_4 } from 'next/font/google';
+import localFont from 'next/font/local';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { BackToTop } from '@/components/BackToTop';
 import { SITE_URL } from '@/lib/i18n';
+import { OG_IMAGES } from '@/lib/seo';
 import './globals.css';
 
-const sourceSerif4 = Source_Serif_4({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600', '700'],
+// Fontlar projeyle birlikte gelir; derleme Google Fonts'a bagli degildir.
+const sourceSerif4 = localFont({
+  src: [
+    { path: './fonts/SourceSerif4-Regular.woff2', weight: '400' },
+    { path: './fonts/SourceSerif4-Semibold.woff2', weight: '600' },
+  ],
   variable: '--font-source-serif-4',
   display: 'swap',
 });
 
-const sourceSans3 = Source_Sans_3({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600', '700'],
+const sourceSans3 = localFont({
+  src: [
+    { path: './fonts/SourceSans3-Regular.woff2', weight: '400' },
+    { path: './fonts/SourceSans3-Semibold.woff2', weight: '600' },
+  ],
   variable: '--font-source-sans-3',
   display: 'swap',
 });
@@ -39,14 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Mera Klinik',
-    images: [
-      {
-        url: '/images/hero-clinic.webp',
-        width: 1440,
-        height: 810,
-        alt: 'Mera Klinik modern muayene alanı',
-      },
-    ],
+    images: OG_IMAGES,
   },
 };
 
