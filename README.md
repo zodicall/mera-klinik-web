@@ -3,7 +3,7 @@
 Akdeniz Üniversitesi Teknik Bilimler MYO **Grafik ve Animasyon 1** ve **Web Tasarımının Temelleri** final projeleri için geliştirilen, **Mobile First** ve **iki dilli (TR / EN)** akıllı poliklinik web sitesi.
 
 ## Canlı Adres ve Demo
-- **Canlı Site (Vercel):** `[Vercel deploy sonrası canlı URL'yi buraya ekleyin]`
+- **Canlı Site (Vercel):** https://mera-klinik-web.vercel.app
 - **YouTube Tanıtım Videosu:** `[3–5 dakikalık YouTube linkini buraya ekleyin]`
 
 ## Sayfalar ve Özellikler
