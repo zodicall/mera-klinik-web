@@ -207,7 +207,7 @@ export function HomeView({ lang }: { lang: Locale }) {
         {/* SSS */}
         <FaqSection lang={lang} />
 
-        {/* Ulaşım & Pinned Static Map */}
+        {/* Ulaşım & Google Haritası */}
         <section
           id="konum"
           aria-labelledby="visit-heading"
@@ -251,42 +251,17 @@ export function HomeView({ lang }: { lang: Locale }) {
                 </div>
               </div>
 
-              {/* Clean Pinned Static Map Visual */}
+              {/* Gömülü Google Haritası */}
               <div className="lg:col-span-6">
                 <div className="overflow-hidden rounded-[10px] border border-border bg-surface">
-                  <svg
-                    viewBox="0 0 600 320"
-                    className="block h-56 w-full sm:h-64"
-                    role="img"
-                    aria-label={isTr ? 'Mera Klinik Konyaaltı harita konumu' : 'Mera Clinic Konyaaltı map pin'}
-                  >
-                    <rect width="600" height="320" fill="var(--color-ground)" />
-                    {/* Mediterranean coast band */}
-                    <path d="M0 245 Q180 230 360 250 T600 240 L600 320 L0 320 Z" fill="var(--color-primary-tint)" />
-                    {/* Clean street grid */}
-                    <g stroke="var(--color-border)" strokeWidth="2">
-                      <line x1="0" y1="90" x2="600" y2="90" />
-                      <line x1="0" y1="165" x2="600" y2="165" />
-                      <line x1="140" y1="0" x2="140" y2="245" />
-                      <line x1="300" y1="0" x2="300" y2="245" />
-                      <line x1="460" y1="0" x2="460" y2="245" />
-                    </g>
-                    {/* Main boulevard */}
-                    <line x1="0" y1="195" x2="600" y2="195" stroke="var(--color-primary)" strokeWidth="3" strokeOpacity="0.35" />
-                    {/* Pin */}
-                    <circle cx="300" cy="145" r="22" fill="var(--color-primary)" fillOpacity="0.16" />
-                    <path
-                      d="M300 112c-11 0-20 9-20 20 0 15 20 34 20 34s20-19 20-34c0-11-9-20-20-20z"
-                      fill="var(--color-primary)"
-                    />
-                    <circle cx="300" cy="132" r="7" fill="#FFFFFF" />
-                    <text x="300" y="218" textAnchor="middle" fill="var(--color-ink)" fontSize="13" fontWeight="600">
-                      Atatürk Blv. · Konyaaltı
-                    </text>
-                    <text x="300" y="286" textAnchor="middle" fill="var(--color-primary)" fontSize="12" fontWeight="600">
-                      {isTr ? 'Akdeniz Sahili (400 m)' : 'Mediterranean Coast (400 m)'}
-                    </text>
-                  </svg>
+                  <iframe
+                    src={`https://www.google.com/maps?q=36.8712,30.6455&z=15&hl=${lang}&output=embed`}
+                    title={isTr ? 'Mera Klinik Konyaaltı harita konumu' : 'Mera Clinic Konyaaltı map location'}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    allowFullScreen
+                    className="block h-64 w-full border-0 sm:h-80"
+                  />
                 </div>
               </div>
             </div>
