@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { OG_IMAGES } from '@/lib/seo';
 import { DepartmentDetailView } from '@/components/views/DepartmentDetailView';
 import { DICTIONARIES } from '@/lib/i18n';
 
@@ -26,6 +27,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
+      images: OG_IMAGES,
       title: `${service.name} | Mera Klinik`,
       description: service.summary,
       url: `/tr/bolumler/${service.id}`,
